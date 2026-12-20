@@ -1,7 +1,8 @@
 # AI Academia Quiz
 
-A Flask quiz app that generates multiple-choice questions with the Groq API. It
-does not require a database.
+A Flask quiz app that generates multiple-choice questions with the Groq API.
+It is an AI-powered interactive quiz platform designed to make learning
+smarter and more engaging. It does not require a database.
 
 ## Requirements
 
