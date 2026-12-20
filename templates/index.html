@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Quiz</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <!-- Start screen -->
+    <section id="start-screen">
+      <h1>AI Quiz</h1>
+      <p class="sub">Fresh questions generated just for you, every session.</p>
+
+      <label for="topic">Topic</label>
+      <input id="topic" type="text" placeholder="e.g. Space, Python, World History" value="General Knowledge">
+
+      <label>Difficulty</label>
+      <div class="diff-group" id="difficulty">
+        <button class="diff active" data-value="easy">Easy<small>30s · 10pts</small></button>
+        <button class="diff" data-value="medium">Medium<small>20s · 20pts</small></button>
+        <button class="diff" data-value="hard">Hard<small>15s · 30pts</small></button>
+      </div>
+
+      <label for="count">Questions</label>
+      <select id="count">
+        <option>5</option><option>10</option><option>15</option>
+      </select>
+
+      <button id="start-btn" class="primary">Start Quiz</button>
+      <p id="error" class="error"></p>
+    </section>
+
+    <!-- Loading -->
+    <section id="loading-screen" class="hidden">
+      <div class="spinner"></div>
+      <p>AI is writing your questions…</p>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz-screen" class="hidden">
+      <div class="top">
+        <span id="progress">1 / 5</span>
+        <span id="score">Score: 0</span>
+        <span id="timer">30</span>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <h2 id="question"></h2>
+      <div id="options"></div>
+      <p id="explanation" class="explanation"></p>
+      <button id="next-btn" class="primary hidden">Next</button>
+    </section>
+
+    <!-- Result -->
+    <section id="result-screen" class="hidden">
+      <h1>Quiz Complete</h1>
+      <div class="big" id="final-score">0</div>
+      <p id="summary"></p>
+      <button id="restart-btn" class="primary">Play Again</button>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
